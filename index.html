@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Household Finance Dashboard</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Household Finance Dashboard</h1>
+    <p>Track monthly income and spending to understand each customer's financial position.</p>
+  </header>
+
+  <main class="app-grid">
+    <section class="card" aria-labelledby="month-selector-label">
+      <div class="card-header">
+        <h2 id="month-selector-label">Select a Month</h2>
+      </div>
+      <div class="card-body month-picker">
+        <label for="selectedMonth" class="sr-only">Month</label>
+        <input type="month" id="selectedMonth" name="selectedMonth" />
+        <button type="button" id="resetData" class="ghost-button">Reset All Data</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="income-form-title">
+      <div class="card-header">
+        <h2 id="income-form-title">Add Income</h2>
+      </div>
+      <form id="incomeForm" class="card-body form-grid">
+        <div class="form-control">
+          <label for="incomeSource">Source</label>
+          <input type="text" id="incomeSource" name="incomeSource" placeholder="Salary, Bonus, etc." required />
+        </div>
+        <div class="form-control">
+          <label for="incomeAmount">Amount (₺)</label>
+          <input type="number" id="incomeAmount" name="incomeAmount" min="0" step="0.01" required />
+        </div>
+        <div class="form-control">
+          <label for="incomeMonth">Month</label>
+          <input type="month" id="incomeMonth" name="incomeMonth" required />
+        </div>
+        <button type="submit" class="primary-button">Add Income</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="expense-form-title">
+      <div class="card-header">
+        <h2 id="expense-form-title">Add Expense</h2>
+      </div>
+      <form id="expenseForm" class="card-body form-grid">
+        <div class="form-control">
+          <label for="expenseCategory">Category</label>
+          <input type="text" id="expenseCategory" name="expenseCategory" placeholder="Rent, Utilities, etc." required />
+        </div>
+        <div class="form-control">
+          <label for="expenseAmount">Amount (₺)</label>
+          <input type="number" id="expenseAmount" name="expenseAmount" min="0" step="0.01" required />
+        </div>
+        <div class="form-control">
+          <label for="expenseMonth">Month</label>
+          <input type="month" id="expenseMonth" name="expenseMonth" required />
+        </div>
+        <button type="submit" class="primary-button">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="income-list-title">
+      <div class="card-header">
+        <h2 id="income-list-title">Income Items</h2>
+      </div>
+      <div class="card-body">
+        <ul id="incomeList" class="item-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="expense-list-title">
+      <div class="card-header">
+        <h2 id="expense-list-title">Expense Items</h2>
+      </div>
+      <div class="card-body">
+        <ul id="expenseList" class="item-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="card summary-card" aria-labelledby="summary-title">
+      <div class="card-header">
+        <h2 id="summary-title">Monthly Overview</h2>
+      </div>
+      <div class="card-body summary">
+        <div class="summary-grid">
+          <div>
+            <p class="summary-label">Total Income</p>
+            <p id="totalIncome" class="summary-value">₺0.00</p>
+          </div>
+          <div>
+            <p class="summary-label">Total Expenses</p>
+            <p id="totalExpenses" class="summary-value">₺0.00</p>
+          </div>
+          <div>
+            <p class="summary-label">Net Balance</p>
+            <p id="netBalance" class="summary-value">₺0.00</p>
+          </div>
+          <div>
+            <p class="summary-label">Savings Rate</p>
+            <p id="savingsRate" class="summary-value">0%</p>
+          </div>
+        </div>
+        <div class="status-badge" id="statusBadge" role="status">No data</div>
+        <p id="statusMessage" class="status-message">
+          Add income and expenses to see a personalized assessment.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tips-title">
+      <div class="card-header">
+        <h2 id="tips-title">Suggestions</h2>
+      </div>
+      <div class="card-body">
+        <ul id="tipsList" class="tips-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Data is stored locally in this browser so each customer's profile stays private.</p>
+  </footer>
+
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
